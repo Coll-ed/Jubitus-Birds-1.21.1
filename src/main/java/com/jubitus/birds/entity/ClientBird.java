@@ -10,20 +10,27 @@ public class ClientBird extends Entity {
 
     public ClientBird(EntityType<?> entityType, Level level) {
         super(entityType, level);
+        this.setNoGravity(true);
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        // 无需同步数据
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {}
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {}
+
+    @Override
+    public void tick() {
+        super.tick();                // 保证实体不被清理
+        BirdBehavior.tick(this);     // 服务端和客户端都运行，位置同步
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        // 无需存储额外数据
-    }
+    public boolean isPickable() { return false; }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        // 无需存储额外数据
-    }
+    public boolean canBeCollidedWith() { return false; }
 }
