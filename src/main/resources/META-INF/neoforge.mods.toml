@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "jubitusbirds"
+version = "1.0.0"
+displayName = "Jubitus Birds"
+logoFile = ""
+description = "A mod that adds beautiful birds to the world."
+[[mods.dependencies]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.80,)"
+ordering = "NONE"
+side = "BOTH"
